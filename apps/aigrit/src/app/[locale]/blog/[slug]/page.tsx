@@ -35,14 +35,18 @@ interface Params {
   slug: string;
 }
 
-/** ISR: 예약 발행글이 발행 시각 이후 자동 노출되도록 10분마다 재생성. */
-export const revalidate = 600;
+// 정적 생성. 예약 글 공개는 daily-redeploy(매일 09:10 KST 재빌드)가 맡는다.
+
+/** 목록에 없는 slug 는 함수 실행 없이 정적 404. */
+export const dynamicParams = false;
 
 export function generateStaticParams(): Params[] {
   const params: Params[] = [];
   for (const locale of SUPPORTED_LOCALES) {
+    // 예약 글도 미리 만들어 둔다: 발행 전에는 정적 404, Draft Mode 미리보기는 그대로 동작.
     for (const slug of getAllPostSlugs(contentDirFor(locale), {
       brand: "aigrit",
+      includeFuture: true,
     })) {
       params.push({ locale, slug });
     }

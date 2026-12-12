@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { buildMetadata, toOgLocale } from "@unpack/blog-core";
 import { brandConfig, getLocalizedBrand } from "../../../brand.config";
@@ -10,11 +9,8 @@ import { brandConfig, getLocalizedBrand } from "../../../brand.config";
  * `[locale]/category/[slug]/page.tsx`, and other dynamic routes.
  */
 
+// headers() 를 부르면 404 마다 함수가 실행되므로 쓰지 않는다. 기본 locale 은 ko.
 async function resolveLocale(): Promise<string> {
-  // Next 16: `headers()` is async and used here to read `x-pathname` if a
-  // middleware sets it. We don't have that, so fall back to the default `ko`.
-  // The locale prefix in the URL is implicit from the route group anyway.
-  await headers();
   return "ko";
 }
 
