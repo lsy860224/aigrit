@@ -10,8 +10,7 @@ import { getLocalizedBrand } from "../../../../brand.config";
 import { getCategoryNav } from "../../../lib/categories";
 import { CategorySidebar } from "../../../components/layout/CategorySidebar";
 
-/** ISR: 예약 발행글이 발행 시각 이후 자동 노출되도록 10분마다 재생성. */
-export const revalidate = 600;
+// 정적 생성. 예약 글 공개는 daily-redeploy(매일 09:10 KST 재빌드)가 맡는다.
 
 const BLOG_UI = {
   ko: {

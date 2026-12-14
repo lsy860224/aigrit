@@ -8,8 +8,7 @@ import {
 import { brandConfig } from "../../brand.config";
 import { getCategorySlugsWithPosts } from "../lib/categories";
 
-/** ISR: 예약 발행글이 발행 시각 이후 sitemap에 자동 반영되도록 10분마다 재생성. */
-export const revalidate = 600;
+// 정적 생성. 예약 글 공개는 daily-redeploy(매일 09:10 KST 재빌드)가 맡는다.
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 

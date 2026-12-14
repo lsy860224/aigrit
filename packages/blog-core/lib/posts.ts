@@ -75,6 +75,7 @@ export function getAllPostSlugs(
 ): string[] {
   return getAllPostSummaries(contentDir, {
     includeDrafts: false,
+    includeFuture: opts.includeFuture,
     brand: opts.brand,
   }).map((p) => p.frontmatter.slug);
 }
